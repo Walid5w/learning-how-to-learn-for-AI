@@ -14,6 +14,16 @@ PLACEHOLDER = re.compile(r"\bTODO\b|\bTBD\b|\[insert|\[title|\[research or learn
 URL = re.compile(r"https?://[^\s)>\]]+")
 
 
+def normalize_heading(heading: str) -> str:
+    """Lowercase a heading and strip numbering, emphasis marks and trailing colons.
+
+    '15. **References**' -> 'references'
+    """
+    h = re.sub(r"^\s*\d+[.)]\s*", "", heading)
+    h = re.sub(r"[*_`]", "", h)
+    return h.strip(" :").lower()
+
+
 def sections(content: str):
     """Return list of (heading, body) for each level-2 section."""
     parts = re.split(r"^##\s+(.+?)\s*$", content, flags=re.M)
@@ -41,7 +51,7 @@ def validate(path: Path) -> list[str]:
     if PLACEHOLDER.search(content):
         issues.append("Unresolved placeholders found (TODO / TBD / [insert ...]).")
 
-    ref = [(h, b) for h, b in secs if h.lower().strip(" :") in REF_HEADINGS]
+    ref = [(h, b) for h, b in secs if normalize_heading(h) in REF_HEADINGS]
     if not ref:
         issues.append("No References/Sources section found (references, المراجع, références...).")
     elif not URL.search(ref[-1][1]):

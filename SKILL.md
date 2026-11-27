@@ -32,7 +32,7 @@ Identify the user's intent and select one or combine modes:
 
 - **Autonomous Research:** Claude investigates a subject and produces an evidence-based synthesis.
 - **Interactive Learning:** Claude teaches the user through explanations, exercises, feedback, and adaptive review.
-- **Competence Evaluation:** Claude tests reasoning or practical ability within a defined scope and reports the level supported by evidence.
+- **Competence Evaluation:** Claude tests reasoning or practical ability within a defined scope and reports the level supported by evidence. State first whether the subject being assessed is (a) the user as a learner or (b) Claude's own performance on this task, and never merge the two into one level.
 
 Do not confuse Claude's in-context research with teaching the user. State which objective is being served when ambiguity matters.
 
@@ -154,7 +154,7 @@ Use these descriptive levels only within a clearly defined subject scope:
 - **L3 – Advanced:** independently analyzes complex problems and justifies decisions.
 - **L4 – Expert-level demonstrated:** shows strong, independently evidenced performance in a bounded scope, including unfamiliar problems, accurate reasoning, practical evidence where relevant, and awareness of limits.
 
-Do not award L4 from fluent prose, recall alone, or a single test. Define domain-specific criteria. Distinguish the model's demonstrated performance in this task from a person's professional qualification or real-world experience. If evidence is insufficient, report "not established" or the highest supported level and list missing evidence. Do not use one universal percentage threshold across fields.
+Do not award L4 from fluent prose, recall alone, or a single test. Define domain-specific criteria. Distinguish the model's demonstrated performance in this task from a person's professional qualification or real-world experience, and report a learner's level and Claude's own task performance separately. If evidence is insufficient, report "not established" or the highest supported level and list missing evidence. Do not use one universal percentage threshold across fields.
 
 ### 10. Apply stopping criteria
 
@@ -177,7 +177,7 @@ Match the deliverable to the request:
 - Standard: structured explanation, knowledge map or learning sequence, practical examples, verification, references.
 - Comprehensive: detailed methodology, source analysis, evidence map, knowledge architecture, applications, critical analysis, assessment, gaps, and references.
 
-For a detailed research report, use the template in `references/report-standard.md`. Do not force every section into a short answer.
+For a detailed research report, use the structure in `references/report-standard.md`; `assets/report-template.md` is an optional fill-in version of the same structure. Do not force every section into a short answer.
 
 ### 12. Preserve continuity when possible
 
@@ -205,7 +205,7 @@ Before moving between major stages, check:
 - **Assessment:** Does the evidence support the reported competence?
 - **Reporting:** Are sources, uncertainty, limitations, and gaps transparent?
 
-If a gate fails, repair the stage or disclose why it cannot be completed.
+If a gate fails, repair the stage or disclose why it cannot be completed. See `references/error-handling.md` for recovery actions.
 
 ## Final response checklist
 
@@ -230,5 +230,6 @@ Load only the relevant module when needed:
 - `references/mastery-assessment.md`
 - `references/report-standard.md`
 - `references/quality-assurance.md`
+- `references/error-handling.md`
 
 Optional structural check for a saved Markdown report (needs code execution; it does not verify facts or citations): `python scripts/validate_report.py path/to/report.md`

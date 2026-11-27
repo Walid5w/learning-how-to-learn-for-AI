@@ -1,6 +1,6 @@
 # Detailed Research Report Standard
 
-Use this structure for Comprehensive work or when the user explicitly requests a detailed research report. Adapt or omit sections that do not fit.
+Use this structure for Comprehensive work or when the user explicitly requests a detailed research report. Adapt or omit sections that do not fit. `assets/report-template.md` mirrors this structure; keep the two in sync.
 
 1. **Title and date** — subject, scope, research date.
 2. **Executive summary** — principal findings and limitations.

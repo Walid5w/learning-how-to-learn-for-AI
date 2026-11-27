@@ -29,3 +29,26 @@ Stop when evidence is adequate for the stated objective and further searching ha
 
 ## Deliverable
 Summarize the method proportionately. Do not imply systematic-review rigor unless a reproducible systematic method was actually followed.
+
+## Research flow
+
+```mermaid
+flowchart TD
+    A[Define research question] --> B[Generate search strategy]
+    B --> C[Discover sources]
+    C --> D[Evaluate credibility]
+    D --> E[Search for counter-evidence]
+    E --> F{Evidence sufficient?}
+    F -->|Yes| G[Extract key information]
+    F -->|No| H{Limits reached?}
+    H -->|No| I[Refine search]
+    I --> C
+    H -->|Yes| L[Document gaps and limitations]
+    G --> J[Cross-check claims]
+    J --> K[Resolve conflicts between sources]
+    K --> M[Build evidence map]
+    M --> N[Research report]
+    L --> N
+```
+
+"Limits reached" means tools, time, context, or source availability prevent further useful searching, or new searches add little decision-relevant evidence. The report must then state what remains unverified.

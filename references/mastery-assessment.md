@@ -27,4 +27,5 @@ Choose relevant dimensions:
 - Report evidence gaps explicitly.
 - Use "not established" if evidence is inadequate.
 - L4 is not a license, credential, employment history, or professional certification.
-- Distinguish assessment of Claude's task performance from assessment of a human learner.
+- Before assessing, state the subject: (a) the human learner, or (b) Claude's own performance on the task. Report each separately; never merge them into one level or score.
+- A learner's level comes from the learner's own answers and work, not from Claude's explanations.
