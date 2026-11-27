@@ -1,72 +1,96 @@
 # Learning How to Learn
 
 <p align="center">
-  <img
-    src="assets/learning-how-to-learn-banner.png"
-    alt="Learning How to Learn skill banner"
-    width="100%"
-  />
+  <img src="assets/learning-how-to-learn-banner.png" alt="Learning How to Learn skill banner" width="100%">
 </p>
 
-
-A universal Claude Skill for structured research, knowledge acquisition, interactive teaching, practical learning, verification, and evidence-based competence assessment.
-
-## Banner image
-
-The repository banner is stored at `assets/learning-how-to-learn-banner.png`.
-Keep this image path unchanged so it displays correctly on the GitHub repository page.
-
-## Installation
-
-1. Keep the directory name `learning-how-to-learn`.
-2. Zip the folder itself (not just its contents).
-3. Upload the ZIP using the Skills interface supported by your Claude environment.
-4. Enable the skill.
-5. Test activation with a substantial learning request.
-
-Availability and installation steps can differ by Claude product and workspace configuration. Follow the current official Claude Skills documentation for your environment.
-
-## Main capabilities
-
-- Autonomous research and synthesis.
-- Interactive user teaching.
-- Evidence and source evaluation.
-- Knowledge mapping and prerequisite sequencing.
-- Domain-appropriate practice.
-- Competence assessment with explicit evidence.
-- Focused, Standard, and Comprehensive work depths.
-- Detailed reports in the user's language.
-- Safety and uncertainty handling.
-
-## Structure
-
-- `SKILL.md`: activation metadata and core workflow.
-- `references/`: detailed procedural modules loaded as needed.
-- `scripts/validate_report.py`: basic Markdown report structure check.
-- `assets/report-template.md`: optional report template.
-
-## Important limitations
-
-This Skill does not itself provide web search, browser access, code execution, persistent memory, or professional credentials. It uses only capabilities available in the host environment. It cannot guarantee mastery or permanent learning.
-
-## Validation
-
-Run (requires code execution):
-
-```bash
-python learning-how-to-learn/scripts/validate_report.py path/to/report.md
-```
-
-The validator checks basic structure only (title, sections, empty sections, placeholders, a References section with links). It does not verify source authenticity, factual correctness, or competence.
-
-## Repository layout
-
-```
-README.md                  <- for human visitors (this file)
-trigger-tests.md           <- manual triggering tests
-learning-how-to-learn/     <- the skill folder (no README.md inside)
-```
+A Claude Skill for evidence-based research, structured learning, interactive teaching, deliberate practice, verification, and bounded competence assessment.
 
 ## Version
 
-1.1.0 - Trigger phrases added to the description (EN/AR/FR) with negative triggers; README moved out of the skill folder; stronger report validator.
+**3.0.0** — unified and refined release combining the V2 and V3 development work.
+
+## Installation
+
+This repository is the Skill folder: `SKILL.md`, `references/`, `scripts/`, and `assets/` are at its root.
+
+1. Download or clone this repository.
+2. Keep the folder name `learning-how-to-learn` when packaging it for a Skill host that expects that name.
+3. Zip the `learning-how-to-learn` folder itself, including `SKILL.md` and its supporting directories.
+4. Upload and enable the ZIP in the Skills interface available in your Claude environment.
+5. Run the manual trigger checks in `trigger-tests.md`.
+
+Installation and availability can vary by Claude product and workspace. Consult the current official Claude Skills documentation for the environment you use.
+
+## Capabilities
+
+- Autonomous, evidence-based research and synthesis.
+- Source evaluation, counter-evidence, and uncertainty handling.
+- Knowledge maps and prerequisite sequencing.
+- Interactive teaching, retrieval practice, and spaced review.
+- Domain-appropriate exercises and deliberate practice.
+- Verification and competence assessment using bounded L1–L4 descriptions.
+- Research reports with traceable references.
+- Safety gates, error recovery, and honest reporting of tool limitations.
+
+## Repository structure
+
+```text
+.
+├── SKILL.md
+├── README.md
+├── trigger-tests.md
+├── assets/
+│   ├── learning-how-to-learn-banner.png
+│   └── report-template.md
+├── references/
+│   ├── error-handling.md
+│   ├── knowledge-mapping.md
+│   ├── learning-science.md
+│   ├── mastery-assessment.md
+│   ├── practical-learning.md
+│   ├── quality-assurance.md
+│   ├── report-standard.md
+│   ├── research-methodology.md
+│   └── source-evaluation.md
+├── scripts/
+│   └── validate_report.py
+└── tests/
+    └── test_validate_report.py
+```
+
+## Validate a report
+
+Use Python 3.9 or later. No third-party packages are required.
+
+Check that the blank template has the expected structure:
+
+```bash
+python scripts/validate_report.py --template assets/report-template.md
+```
+
+Check a completed report:
+
+```bash
+python scripts/validate_report.py --report path/to/report.md
+```
+
+Run the validator's automated tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The validator checks Markdown structure, required sections, empty sections, unresolved placeholders, and direct links in the references section. It does **not** verify factual accuracy, source authenticity, citation correctness, or actual competence.
+
+## Limitations
+
+The Skill is procedural guidance. It does not itself provide web search, browser access, code execution, persistent memory, professional credentials, or guaranteed mastery. It can use only the capabilities available in its host environment. Research coverage and conclusions must reflect the sources and tools actually accessed.
+
+## Manual activation tests
+
+See [trigger-tests.md](trigger-tests.md) for positive and negative activation examples.
+
+## Release notes
+
+See [CHANGELOG.md](CHANGELOG.md) for version history.
