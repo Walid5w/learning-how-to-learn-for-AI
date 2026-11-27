@@ -30,7 +30,7 @@ class ReportValidationTests(unittest.TestCase):
         return f"""# Example Research Report
 
 ## Executive Summary
-This report summarizes the principal findings and limitations of the research.
+This report summarizes the principal findings and limitations of the research. It also explains the scope, methods, evidence quality, and unresolved questions.
 
 ## Methodology
 The research question was defined and relevant primary and secondary sources were reviewed.
