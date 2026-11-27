@@ -56,7 +56,7 @@ The available evidence supports the main conclusion, while important limitations
         self.assertTrue(any("placeholders" in issue.lower() for issue in validate_report(self.make_report() + "\nTODO: finish")))
 
     def test_missing_reference_link_is_reported(self):
-        self.assertTrue(any("direct HTTP(S) links" in issue for issue in validate_report(self.make_report("Source title only")))
+        self.assertTrue(any("direct HTTP(S) links" in issue for issue in validate_report(self.make_report("Source title only"))))
 
     def test_missing_references_section_is_reported(self):
         report = self.make_report().replace("## References\n- Example source: https://example.org/source\n", "")
