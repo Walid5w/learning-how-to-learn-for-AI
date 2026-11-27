@@ -61,7 +61,7 @@ Installation and availability can vary by Claude product and workspace. Consult 
 
 ## Validate a report
 
-Use Python 3.9 or later. No third-party packages are required.
+Use Python 3.10 or later. No third-party packages are required.
 
 Check that the blank template has the expected structure:
 
